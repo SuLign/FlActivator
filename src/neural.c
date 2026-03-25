@@ -22,19 +22,14 @@ int create_net(int input_level, int output_level, int hidden_layer_count,
     network->output_level = output_level;
     network->hidden_layer_count = hidden_layer_count;
     network->hidden_layer_levels = hidden_layer_levels;
-    network->input_layer =
-        (neural_layer)malloc(sizeof(neural_unit) * input_level);
-    init_layer(network->input_level, network->hidden_layer_levels[0],
-               network->input_layer);
-    network->output_layer =
-        (neural_layer)malloc(sizeof(neural_unit) * output_level);
+    network->input_layer = (neural_layer)malloc(sizeof(neural_unit) * input_level);
+    init_layer(network->input_level, network->hidden_layer_levels[0], network->input_layer);
+    network->output_layer = (neural_layer)malloc(sizeof(neural_unit) * output_level);
     init_layer(network->output_level, 0, network->output_layer);
-    network->hidden_layers =
-        (neural_layer *)malloc(sizeof(neural_layer) * hidden_layer_count);
+    network->hidden_layers = (neural_layer *)malloc(sizeof(neural_layer) * hidden_layer_count);
     for (int i = 0; i < hidden_layer_count; i++)
     {
-        network->hidden_layers[i] =
-            (neural_layer)malloc(sizeof(neural_unit) * hidden_layer_levels[i]);
+        network->hidden_layers[i] = (neural_layer)malloc(sizeof(neural_unit) * hidden_layer_levels[i]);
         int next_level = 0;
         if (i == hidden_layer_count - 1)
         {
@@ -44,8 +39,7 @@ int create_net(int input_level, int output_level, int hidden_layer_count,
         {
             next_level = hidden_layer_levels[i + 1];
         }
-        init_layer(network->hidden_layer_levels[i], next_level,
-                   network->hidden_layers[i]);
+        init_layer(network->hidden_layer_levels[i], next_level, network->hidden_layers[i]);
     }
     return 1;
 }
@@ -58,12 +52,10 @@ int init_layer(int level, int next_layer_level, neural_layer layer)
         double stddev = sqrt(2.0 / level);
         layer[i].bias = ((double)rand() / RAND_MAX * 2 - 1) * 0.001f;
         layer[i].next_layer_level = next_layer_level;
-        layer[i].next_layer_unit_weights =
-            (double *)malloc(sizeof(double) * next_layer_level);
+        layer[i].next_layer_unit_weights = (double *)malloc(sizeof(double) * next_layer_level);
         for (int wi = 0; wi < next_layer_level; wi++)
         {
-            layer[i].next_layer_unit_weights[wi] =
-                stddev * ((double)rand() / RAND_MAX * 2.0 - 1.0) / next_layer_level;
+            layer[i].next_layer_unit_weights[wi] = stddev * ((double)rand() / RAND_MAX * 2.0 - 1.0) / next_layer_level;
         }
     }
     return 1;
@@ -88,8 +80,7 @@ void predict(double *input_data, neural_network *network, double *output_datas)
         next_layer = network->hidden_layers[i];
         curr_level = next_level;
         next_level = network->hidden_layer_levels[i];
-        forward_layer(curr_layer, next_layer, curr_level, next_level,
-                      USE_SIGMOID);
+        forward_layer(curr_layer, next_layer, curr_level, next_level, USE_SIGMOID);
     }
     forward_layer(network->hidden_layers[network->hidden_layer_count - 1],
                   network->output_layer,
