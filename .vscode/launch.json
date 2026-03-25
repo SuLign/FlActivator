@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug C Program",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/bin/flactivator",   // 编译后的执行文件
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "externalConsole": true,   // 是否在外部控制台运行
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",  // GDB 调试器路径
+            "preLaunchTask": "build",          // 关联编译任务
+            "logging": {
+                "moduleLoad": false,
+                "trace": false,
+                "engineLogging": false
+            }
+        }
+    ]
+}
