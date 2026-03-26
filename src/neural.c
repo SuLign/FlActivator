@@ -55,7 +55,7 @@ int init_layer(int level, int next_layer_level, neural_layer layer)
         layer[i].next_layer_unit_weights = (double *)malloc(sizeof(double) * next_layer_level);
         for (int wi = 0; wi < next_layer_level; wi++)
         {
-            layer[i].next_layer_unit_weights[wi] = stddev * ((double)rand() / RAND_MAX * 2.0 - 1.0) / next_layer_level;
+            layer[i].next_layer_unit_weights[wi] = stddev * ((double)rand() / RAND_MAX * 2.0 - 1.0);
         }
     }
     return 1;
@@ -155,8 +155,21 @@ void backward_propagation(double learn_rate, double *target_data,
                 curr_layer[j].next_layer_unit_weights[k] -=
                     learn_rate * deltas[i][k] * curr_layer[j].val;
             }
-            if (i > 0)
-                curr_layer[j].bias -= learn_rate * deltas[i][j];
+        }
+        
+        neural_layer to_layer;
+        if (i < network->hidden_layer_count)
+        {
+            to_layer = network->hidden_layers[i];        // 对应 hidden_layers[0..H-1]
+        }
+        else
+        {
+            to_layer = network->output_layer;            // 对应输出层
+        }
+
+        for (int j = 0; j < next_level; j++)
+        {
+            to_layer[j].bias -= learn_rate * deltas[i][j];
         }
     }
     for (int i = 0; i <= network->hidden_layer_count; i++)

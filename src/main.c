@@ -13,7 +13,7 @@ int main(int argc, const char *argv[])
     neural_network network;
     int time_val = (int)time(0);
     srand(time_val);
-    int is_train_mode = (argv != 0 && argv[1] != 0 && argv[1][1] == 't');
+    int is_train_mode = !(argv != 0 && argv[1] != 0 && argv[1][1] == 't');
 
     if (is_train_mode)
     {
@@ -32,16 +32,19 @@ int main(int argc, const char *argv[])
             output_datas[i] = (double *)malloc(sizeof(double) * output_level);
             input_datas[i][0] = (double)(rand() % 100) / 100.0;
             input_datas[i][1] = (double)(rand() % 100) / 100.0;
-            output_datas[i][0] = sin(input_datas[i][0] * 0.2) + input_datas[i][1];
+            output_datas[i][0] = input_datas[i][0] * 0.5 + input_datas[i][1] * input_datas[i][1];
+            // output_datas[i][0] = sin(input_datas[i][0] * 0.2) + input_datas[i][1];
         }
-        train(3000, sample_count, 0.01, input_datas, output_datas, &network);
+        train(1000, sample_count, 0.1, input_datas, output_datas, &network);
         for (int i = 0; i < 10; i++)
         {
             input_datas[i][0] = (double)(rand() % 100) / 100.0;
             input_datas[i][1] = (double)(rand() % 100) / 100.0;
             predict(input_datas[i], &network, output_datas[i]);
             printf("%f + %f :  %f --- %f\n", input_datas[i][0], input_datas[i][1],
-                   output_datas[i][0], sin(input_datas[i][0] * 0.2) + input_datas[i][1]);
+                   output_datas[i][0], input_datas[i][0] * 0.5 + input_datas[i][1] * input_datas[i][1]);
+            // printf("%f + %f :  %f --- %f\n", input_datas[i][0], input_datas[i][1],
+            //        output_datas[i][0], sin(input_datas[i][0] * 0.2) + input_datas[i][1]);
         }
         save_network("./.weights", &network);
         save_network_txt("./weights.txt", &network);
